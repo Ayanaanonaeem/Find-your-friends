@@ -1,18 +1,20 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 const { Schema } = mongoose;
 
-const userSchema=new Schema({
-   fullname:String,
-   email:String,
-   password:String,
-   location:{
-    lat:Number,
-    long:Number
-   },
-   profileImg:String,
-   address:String,
-   bio:String
-})
+const userSchema = new Schema({
+  fullname: String,
+  email: String,
+  password: String,
+  location: {
+    lat: Number,
+    long: Number,
+  },
+  profileImg: String,
+  address: String,
+  bio: String,
+  role: { type: String, default: "user", enum: ["admin", "user"] },
+});
 
-export const UserModal = mongoose.models.Users || mongoose.model('Users', userSchema);
+export const UserModal =
+  mongoose.models.Users || mongoose.model("Users", userSchema);
 // ready to go!
