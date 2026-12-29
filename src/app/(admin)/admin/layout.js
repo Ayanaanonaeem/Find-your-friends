@@ -1,8 +1,14 @@
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { auth } from "../../../../auth"
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-const layout = ({ children }) => {
+const layout = async  ({ children }) => {
+
+    const session = await auth()
+   
+  if(!session) redirect("/signin")
   return (
     <>
       <html>
