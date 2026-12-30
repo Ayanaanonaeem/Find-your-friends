@@ -30,7 +30,7 @@
       async jwt({ token, user }) {
         const userfromDB= await handleUser(token);
 
-        console.log(userfromDB) // yhn tk id sahi arahi hai lkn niche console jb kraya hai token ko whn change horahi hai 
+        // yhn tk id sahi arahi hai lkn niche console jb kraya hai token ko whn change horahi hai 
         
         if (user) { // User is available during sign-in
           token._id = userfromDB._id.toString()
@@ -39,7 +39,7 @@
         return token
       },
       session({ session, token }) {
-        console.log(token)
+        
         session.user.id = token.id
         session.user._id = token._id
         session.user.role = token.role

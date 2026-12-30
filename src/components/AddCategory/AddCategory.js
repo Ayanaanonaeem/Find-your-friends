@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-
+import { toast } from "sonner"
 // import { useMediaQuery } from "@/hooks/use-media-query"
 import { Button } from "@/components/ui/button"
 import {
@@ -25,6 +25,8 @@ import {
 } from "@/components/ui/drawer"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {uploadImage} from "../../actions/upload"
+import { addCategory } from "@/actions/categories"
 
 export function AddCategory() {
   const [open, setOpen] = React.useState(false)
@@ -64,16 +66,40 @@ export function AddCategory() {
   )
 }
 
-function ProfileForm({ className }) {
+  function  ProfileForm({ className }) {
+    const formRef=React.useRef();
+   
+  const handleAddCategory= async (formData)=>{
+    const file= formData.get("thumbnail")
+    const uploadLink= await uploadImage(formData)
+    console.log("uploadLink==>", uploadLink)
+
+    const obj ={
+      title:formData.get("title"),
+      description:formData.get("description"),
+      thumbnail:uploadLink,
+    }
+    await addCategory(obj)
+    toast("Category added succesfully")
+    formRef?.current?.reset()
+    
+  }
   return (
-    <form className={cn("grid items-start gap-6", className)}>
+    <form
+    ref={formRef}
+    action={handleAddCategory}
+     className={cn("grid items-start gap-6", className)}>
       <div className="grid gap-3">
-        <Label htmlFor="email">Email</Label>
-        <Input type="email" id="email" defaultValue="shadcn@example.com" />
+        <Label htmlFor="title">Title</Label>
+        <Input required name="title" type="title" id="title" placeholder="sports" />
       </div>
       <div className="grid gap-3">
-        <Label htmlFor="username">Username</Label>
-        <Input id="username" defaultValue="@shadcn" />
+        <Label htmlFor="description">Description</Label>
+        <Input required name="description" id="description" placeholder="about category" />
+      </div>
+      <div className="grid gap-3">
+        <Label htmlFor="thumbnail">Thumbnail</Label>
+        <Input required name="thumbnail" type="file" id="thumbnail"  />
       </div>
       <Button type="submit">Save changes</Button>
     </form>

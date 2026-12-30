@@ -1,5 +1,6 @@
 import connectDB from "@/lib/db/connectDB";
 import { SubcategoryModal } from "@/lib/models/SubCategory";
+import { CategoryModal } from "@/lib/models/Category";
 
 // import { UserModal } from "@/lib/models/User";
 
